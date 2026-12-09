@@ -25,7 +25,7 @@
       toolchain = with fenix.packages.${system};
         fromToolchainFile {
           file = ./rust-toolchain.toml; # alternatively, dir = ./.;
-          sha256 = "sha256-JK3ESruwW3jHW5W7V1N8h6SstSr9dAseAI88nhU5cCM=";
+          sha256 = "sha256-W3A3rtdDaQW5yOvFr5JVTfngRUCKKUqPCPIW/3aH0nM=";
         };
     in {
       # Development shells provided by this flake, to use:

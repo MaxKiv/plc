@@ -1,7 +1,7 @@
 [toolchain]
 # channel = "stable-2025-11-07"
 # channel = "stable-2026-05-1"
-channel = "nightly"
+channel = "stable"
 
 components = [
   "rust-src",

@@ -274,7 +274,7 @@ dependencies = [
 [[package]]
 name = "embassy-embedded-hal"
 version = "0.5.0"
-source = "git+ssh://git@bitbucket.org/mechatronica/embassy-stm32.git#99aa55efe0f23bb15be3dd9b3db18528a92e84f1"
+source = "git+ssh://git@ssh.bitbucket.org/mechatronica/embassy-stm32.git#99aa55efe0f23bb15be3dd9b3db18528a92e84f1"
 dependencies = [
  "defmt 1.0.1",
  "embassy-futures",
@@ -292,7 +292,7 @@ dependencies = [
 [[package]]
 name = "embassy-executor"
 version = "0.9.1"
-source = "git+ssh://git@bitbucket.org/mechatronica/embassy-stm32.git#99aa55efe0f23bb15be3dd9b3db18528a92e84f1"
+source = "git+ssh://git@ssh.bitbucket.org/mechatronica/embassy-stm32.git#99aa55efe0f23bb15be3dd9b3db18528a92e84f1"
 dependencies = [
  "cordyceps",
  "cortex-m",
@@ -306,7 +306,7 @@ dependencies = [
 [[package]]
 name = "embassy-executor-macros"
 version = "0.7.0"
-source = "git+ssh://git@bitbucket.org/mechatronica/embassy-stm32.git#99aa55efe0f23bb15be3dd9b3db18528a92e84f1"
+source = "git+ssh://git@ssh.bitbucket.org/mechatronica/embassy-stm32.git#99aa55efe0f23bb15be3dd9b3db18528a92e84f1"
 dependencies = [
  "darling",
  "proc-macro2",
@@ -317,12 +317,12 @@ dependencies = [
 [[package]]
 name = "embassy-executor-timer-queue"
 version = "0.1.0"
-source = "git+ssh://git@bitbucket.org/mechatronica/embassy-stm32.git#99aa55efe0f23bb15be3dd9b3db18528a92e84f1"
+source = "git+ssh://git@ssh.bitbucket.org/mechatronica/embassy-stm32.git#99aa55efe0f23bb15be3dd9b3db18528a92e84f1"
 
 [[package]]
 name = "embassy-futures"
 version = "0.1.2"
-source = "git+ssh://git@bitbucket.org/mechatronica/embassy-stm32.git#99aa55efe0f23bb15be3dd9b3db18528a92e84f1"
+source = "git+ssh://git@ssh.bitbucket.org/mechatronica/embassy-stm32.git#99aa55efe0f23bb15be3dd9b3db18528a92e84f1"
 dependencies = [
  "defmt 1.0.1",
 ]
@@ -330,7 +330,7 @@ dependencies = [
 [[package]]
 name = "embassy-hal-internal"
 version = "0.4.0"
-source = "git+ssh://git@bitbucket.org/mechatronica/embassy-stm32.git#99aa55efe0f23bb15be3dd9b3db18528a92e84f1"
+source = "git+ssh://git@ssh.bitbucket.org/mechatronica/embassy-stm32.git#99aa55efe0f23bb15be3dd9b3db18528a92e84f1"
 dependencies = [
  "cortex-m",
  "critical-section",
@@ -341,7 +341,7 @@ dependencies = [
 [[package]]
 name = "embassy-net-driver"
 version = "0.2.0"
-source = "git+ssh://git@bitbucket.org/mechatronica/embassy-stm32.git#99aa55efe0f23bb15be3dd9b3db18528a92e84f1"
+source = "git+ssh://git@ssh.bitbucket.org/mechatronica/embassy-stm32.git#99aa55efe0f23bb15be3dd9b3db18528a92e84f1"
 dependencies = [
  "defmt 1.0.1",
 ]
@@ -349,7 +349,7 @@ dependencies = [
 [[package]]
 name = "embassy-stm32"
 version = "0.5.0"
-source = "git+ssh://git@bitbucket.org/mechatronica/embassy-stm32.git#99aa55efe0f23bb15be3dd9b3db18528a92e84f1"
+source = "git+ssh://git@ssh.bitbucket.org/mechatronica/embassy-stm32.git#99aa55efe0f23bb15be3dd9b3db18528a92e84f1"
 dependencies = [
  "aligned",
  "bit_field",
@@ -400,7 +400,7 @@ dependencies = [
 [[package]]
 name = "embassy-sync"
 version = "0.7.2"
-source = "git+ssh://git@bitbucket.org/mechatronica/embassy-stm32.git#99aa55efe0f23bb15be3dd9b3db18528a92e84f1"
+source = "git+ssh://git@ssh.bitbucket.org/mechatronica/embassy-stm32.git#99aa55efe0f23bb15be3dd9b3db18528a92e84f1"
 dependencies = [
  "cfg-if",
  "critical-section",
@@ -414,7 +414,7 @@ dependencies = [
 [[package]]
 name = "embassy-time"
 version = "0.5.0"
-source = "git+ssh://git@bitbucket.org/mechatronica/embassy-stm32.git#99aa55efe0f23bb15be3dd9b3db18528a92e84f1"
+source = "git+ssh://git@ssh.bitbucket.org/mechatronica/embassy-stm32.git#99aa55efe0f23bb15be3dd9b3db18528a92e84f1"
 dependencies = [
  "cfg-if",
  "critical-section",
@@ -430,7 +430,7 @@ dependencies = [
 [[package]]
 name = "embassy-time-driver"
 version = "0.2.1"
-source = "git+ssh://git@bitbucket.org/mechatronica/embassy-stm32.git#99aa55efe0f23bb15be3dd9b3db18528a92e84f1"
+source = "git+ssh://git@ssh.bitbucket.org/mechatronica/embassy-stm32.git#99aa55efe0f23bb15be3dd9b3db18528a92e84f1"
 dependencies = [
  "document-features",
 ]
@@ -438,7 +438,7 @@ dependencies = [
 [[package]]
 name = "embassy-time-queue-utils"
 version = "0.3.0"
-source = "git+ssh://git@bitbucket.org/mechatronica/embassy-stm32.git#99aa55efe0f23bb15be3dd9b3db18528a92e84f1"
+source = "git+ssh://git@ssh.bitbucket.org/mechatronica/embassy-stm32.git#99aa55efe0f23bb15be3dd9b3db18528a92e84f1"
 dependencies = [
  "embassy-executor-timer-queue",
  "heapless 0.8.0",
@@ -447,7 +447,7 @@ dependencies = [
 [[package]]
 name = "embassy-usb-driver"
 version = "0.2.0"
-source = "git+ssh://git@bitbucket.org/mechatronica/embassy-stm32.git#99aa55efe0f23bb15be3dd9b3db18528a92e84f1"
+source = "git+ssh://git@ssh.bitbucket.org/mechatronica/embassy-stm32.git#99aa55efe0f23bb15be3dd9b3db18528a92e84f1"
 dependencies = [
  "defmt 1.0.1",
  "embedded-io-async",
@@ -456,7 +456,7 @@ dependencies = [
 [[package]]
 name = "embassy-usb-synopsys-otg"
 version = "0.3.1"
-source = "git+ssh://git@bitbucket.org/mechatronica/embassy-stm32.git#99aa55efe0f23bb15be3dd9b3db18528a92e84f1"
+source = "git+ssh://git@ssh.bitbucket.org/mechatronica/embassy-stm32.git#99aa55efe0f23bb15be3dd9b3db18528a92e84f1"
 dependencies = [
  "critical-section",
  "defmt 1.0.1",
@@ -707,6 +707,7 @@ dependencies = [
 [[package]]
 name = "love-letter"
 version = "2.1.0"
+source = "git+ssh://git@ssh.bitbucket.org/mechatronica/love_letter.git#d2ce7a05d0a1be130fab9ac391749fcd27f9c5d2"
 dependencies = [
  "chrono",
  "defmt 1.0.1",

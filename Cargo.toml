@@ -24,8 +24,8 @@ embedded-io-async = { version = "=0.7.0", features = ["defmt"] }
 static_cell = "2.1.1"
 thiserror = { version = "2.0.17", default-features = false }
 
-love-letter = { path = "../love-letter" }
-# love-letter = { git = "ssh://git@bitbucket.org/mechatronica/love_letter.git" }
+# love-letter = { path = "../love-letter" }
+love-letter = { git = "ssh://git@ssh.bitbucket.org/mechatronica/love_letter.git" }
 
 [patch.crates-io]
 # embassy-stm32       = { path = "/home/max/git/embassy-fork/embassy-stm32" }
@@ -34,12 +34,12 @@ love-letter = { path = "../love-letter" }
 # embassy-executor    = { path = "/home/max/git/embassy-fork/embassy-executor" }
 # embassy-sync    = { path = "/home/max/git/embassy-fork/embassy-sync" }
 # embassy-futures    = { path = "/home/max/git/embassy-fork/embassy-futures" }
-embassy-stm32       = { git = "ssh://git@bitbucket.org/mechatronica/embassy-stm32.git" }
-embassy-time        = { git = "ssh://git@bitbucket.org/mechatronica/embassy-stm32.git" }
-embassy-time-driver = { git = "ssh://git@bitbucket.org/mechatronica/embassy-stm32.git" }
-embassy-executor    = { git = "ssh://git@bitbucket.org/mechatronica/embassy-stm32.git" }
-embassy-sync    = { git = "ssh://git@bitbucket.org/mechatronica/embassy-stm32.git" }
-embassy-futures    = { git = "ssh://git@bitbucket.org/mechatronica/embassy-stm32.git" }
+embassy-stm32       = { git = "ssh://git@ssh.bitbucket.org/mechatronica/embassy-stm32.git" }
+embassy-time        = { git = "ssh://git@ssh.bitbucket.org/mechatronica/embassy-stm32.git" }
+embassy-time-driver = { git = "ssh://git@ssh.bitbucket.org/mechatronica/embassy-stm32.git" }
+embassy-executor    = { git = "ssh://git@ssh.bitbucket.org/mechatronica/embassy-stm32.git" }
+embassy-sync    = { git = "ssh://git@ssh.bitbucket.org/mechatronica/embassy-stm32.git" }
+embassy-futures    = { git = "ssh://git@ssh.bitbucket.org/mechatronica/embassy-stm32.git" }
 
 # embassy-stm32 provides our HAL
 [dependencies.embassy-stm32]
