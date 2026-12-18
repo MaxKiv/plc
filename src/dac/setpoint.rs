@@ -1,4 +1,4 @@
-use defmt::{debug, trace};
+use defmt::debug;
 use uom::si::{f32::Pressure, pressure::bar};
 
 #[derive(Debug, defmt::Format)]

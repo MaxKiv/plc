@@ -134,36 +134,19 @@ pub struct AdcFrame {
 }
 
 impl AdcFrame {
-    /// Convert an adc frame to si units and collect into a measurement set
+    /// Collect the raw ADC counts of this frame into a measurement set
     pub fn into_measurement(self) -> Measurements {
-        use uom::si::pressure::*;
-        use uom::si::volume_rate::*;
-
         Measurements {
             timestamp: self.timestamp,
-            heart_actual_pressure: Pressure::new::<millimeter_of_mercury>(
-                self.heart_actual_pressure.into(),
-            ),
-            systemic_compliance_actual_pressure: Pressure::new::<millibar>(
-                self.systemic_compliance_actual_pressure.into(),
-            ),
-            pulmonary_compliance_actual_pressure: Pressure::new::<millibar>(
-                self.pulmonary_compliance_actual_pressure.into(),
-            ),
-            systemic_flow: VolumeRate::new::<liter_per_minute>(self.systemic_flow.into()),
-            pulmonary_flow: VolumeRate::new::<liter_per_minute>(self.pulmonary_flow.into()),
-            systemic_preload_pressure: Pressure::new::<millimeter_of_mercury>(
-                self.systemic_preload_pressure.into(),
-            ),
-            systemic_afterload_pressure: Pressure::new::<millimeter_of_mercury>(
-                self.systemic_afterload_pressure.into(),
-            ),
-            pulmonary_preload_pressure: Pressure::new::<millimeter_of_mercury>(
-                self.pulmonary_preload_pressure.into(),
-            ),
-            pulmonary_afterload_pressure: Pressure::new::<millimeter_of_mercury>(
-                self.pulmonary_afterload_pressure.into(),
-            ),
+            heart_actual_pressure: self.heart_actual_pressure,
+            systemic_compliance_actual_pressure: self.systemic_compliance_actual_pressure,
+            pulmonary_compliance_actual_pressure: self.pulmonary_compliance_actual_pressure,
+            systemic_flow: self.systemic_flow,
+            pulmonary_flow: self.pulmonary_flow,
+            systemic_preload_pressure: self.systemic_preload_pressure,
+            systemic_afterload_pressure: self.systemic_afterload_pressure,
+            pulmonary_preload_pressure: self.pulmonary_preload_pressure,
+            pulmonary_afterload_pressure: self.pulmonary_afterload_pressure,
         }
     }
 }

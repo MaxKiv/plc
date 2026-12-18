@@ -1,13 +1,10 @@
-use uom::si::{f32::Pressure, pressure::millibar};
-
 pub struct ComplianceSetpoint {
-    pub pressure: Pressure,
+    pub pressure: u16,
 }
 
 impl ComplianceSetpoint {
-    pub fn from_pressure_setpoint(pressure: Pressure) -> Self {
-        defmt::warn!("TODO impl from_raw_compliance");
-
-        ComplianceSetpoint { pressure }
+    /// Convert a raw 12-bit ADC count setpoint into a regulator pressure setpoint
+    pub fn from_adc_counts(counts: u16) -> Self {
+        ComplianceSetpoint { pressure: counts }
     }
 }

@@ -1,5 +1,4 @@
 use defmt::*;
-use embassy_stm32::time::Hertz;
 use embassy_sync::{blocking_mutex::raw::ThreadModeRawMutex as Cs, watch::Watch};
 
 use crate::hal::ValvePwm;

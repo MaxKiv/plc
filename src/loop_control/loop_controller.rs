@@ -1,10 +1,6 @@
 use defmt::{debug, info};
 use embassy_sync::{blocking_mutex::raw::ThreadModeRawMutex as Cs, watch};
 use love_letter::{MockloopSetpoint, Setpoint};
-use uom::si::{
-    f32::Pressure,
-    pressure::{bar, millibar},
-};
 
 use crate::{
     dac::dac_task::{DAC_PULMONARY_COMPLIANCE_WATCH, DAC_SYSTEMIC_COMPLIANCE_WATCH},
@@ -43,31 +39,18 @@ pub async fn mockloop_control_loop(mut setpoint_rx: watch::Receiver<'static, Cs,
             // Convert raw compliance setpoint into pressure setpoint for the compliance chamber
             // pressure regulators
             let pulmonary_pressure_setpoint =
-                ComplianceSetpoint::from_pressure_setpoint(pulmonary_afterload_compliance);
+                ComplianceSetpoint::from_adc_counts(pulmonary_afterload_compliance);
             let systemic_pressure_setpoint =
-                ComplianceSetpoint::from_pressure_setpoint(systemic_afterload_compliance);
-
-            debug!(
-                "LOOP CONTROL: ENABLED -> Converted raw systemic compliance setpoint {} into
-                pressure setpoint {}mbar",
-                systemic_afterload_compliance.get::<millibar>(),
-                systemic_pressure_setpoint.pressure.get::<millibar>()
-            );
-            debug!(
-                "LOOP CONTROL: ENABLED -> Converted raw pulmonary compliance setpoint {} into
-                pressure setpoint {}mbar",
-                pulmonary_afterload_compliance.get::<millibar>(),
-                pulmonary_pressure_setpoint.pressure.get::<millibar>()
-            );
+                ComplianceSetpoint::from_adc_counts(systemic_afterload_compliance);
 
             let systemic_resistance_setpoint =
                 ResistanceSetpoint::from_raw_resistance(systemic_resistance);
+            let pulmonary_resistance_setpoint =
+                ResistanceSetpoint::from_raw_resistance(pulmonary_resistance);
             debug!(
                 "LOOP CONTROL: ENABLED -> Converted raw systemic resistance setpoint {} into setpoint {}",
                 systemic_resistance, systemic_resistance_setpoint.valve_open_percentage
             );
-            let pulmonary_resistance_setpoint =
-                ResistanceSetpoint::from_raw_resistance(pulmonary_resistance);
             debug!(
                 "LOOP CONTROL: ENABLED -> Converted raw pulmonary resistance setpoint {} into setpoint {}",
                 pulmonary_resistance, pulmonary_resistance_setpoint.valve_open_percentage
@@ -89,13 +72,13 @@ pub async fn mockloop_control_loop(mut setpoint_rx: watch::Receiver<'static, Cs,
 
 /// Sets the valves and pressure regulator into a safe state
 fn to_safe_loop_state(
-    systemic_pressure_tx: &watch::Sender<'static, Cs, Pressure, 1>,
-    pulmonary_pressure_tx: &watch::Sender<'static, Cs, Pressure, 1>,
+    systemic_pressure_tx: &watch::Sender<'static, Cs, u16, 1>,
+    pulmonary_pressure_tx: &watch::Sender<'static, Cs, u16, 1>,
 ) {
-    const COMPLIANCE_REGULATOR_SAFE_PRESSURE_BAR: f32 = 0.0;
+    const COMPLIANCE_REGULATOR_SAFE_PRESSURE_COUNTS: u16 = 0;
 
     debug!("LOOP CONTROL: to SAFE state",);
 
-    systemic_pressure_tx.send(Pressure::new::<bar>(COMPLIANCE_REGULATOR_SAFE_PRESSURE_BAR));
-    pulmonary_pressure_tx.send(Pressure::new::<bar>(COMPLIANCE_REGULATOR_SAFE_PRESSURE_BAR));
+    systemic_pressure_tx.send(COMPLIANCE_REGULATOR_SAFE_PRESSURE_COUNTS);
+    pulmonary_pressure_tx.send(COMPLIANCE_REGULATOR_SAFE_PRESSURE_COUNTS);
 }

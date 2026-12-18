@@ -1,10 +1,9 @@
 use defmt::*;
 use embassy_sync::{blocking_mutex::raw::ThreadModeRawMutex as Cs, watch};
 use love_letter::{AppState, HeartControllerSetpoint, Setpoint};
-use uom::si::{f32::Pressure, frequency::hertz, pressure::bar};
+use uom::si::frequency::hertz;
 
 use crate::{
-    APPSTATE_WATCH,
     dac::dac_task::DAC_HEART_PRESSURE_WATCH,
     valve_task::{PwmValveSetpoint, VALVE_WATCH},
 };
@@ -67,11 +66,8 @@ pub async fn heart_control_loop(mut setpoint_rx: watch::Receiver<'static, Cs, Se
 }
 
 /// Set pressure regulator to the latest setpoint received for it
-fn control_pressure_regulator(pressure: Pressure, tx: &watch::Sender<'static, Cs, Pressure, 1>) {
-    debug!(
-        "Controlling regulator pressure to: {:?}bar",
-        pressure.get::<bar>()
-    );
+fn control_pressure_regulator(pressure: u16, tx: &watch::Sender<'static, Cs, u16, 1>) {
+    debug!("Controlling regulator pressure to: {}counts", pressure);
 
     tx.send(pressure);
 }
@@ -86,19 +82,16 @@ fn control_ventricle_valves(
 
 /// Sets the valves and pressure regulator into a safe state
 fn to_safe_heart_state(
-    heart_pressure_tx: &watch::Sender<'static, Cs, Pressure, 1>,
+    heart_pressure_tx: &watch::Sender<'static, Cs, u16, 1>,
     valve_tx: &watch::Sender<'static, Cs, PwmValveSetpoint, 1>,
 ) {
     /// 0 bar pressure seems like the safest state for the solenoid
-    const HEART_REGULATOR_SAFE_PRESSURE_BAR: f32 = 0.0;
+    const HEART_REGULATOR_SAFE_PRESSURE_COUNTS: u16 = 0;
     /// Safest solenoid state = 0bar pressure. Alternative is Vacuum which seems less safe
     const SAFE_VALVE_SETPOINT: PwmValveSetpoint = PwmValveSetpoint::get_safe();
 
     debug!("HEART CONTROL: to SAFE state",);
 
-    control_pressure_regulator(
-        Pressure::new::<bar>(HEART_REGULATOR_SAFE_PRESSURE_BAR),
-        heart_pressure_tx,
-    );
+    control_pressure_regulator(HEART_REGULATOR_SAFE_PRESSURE_COUNTS, heart_pressure_tx);
     control_ventricle_valves(SAFE_VALVE_SETPOINT, valve_tx);
 }

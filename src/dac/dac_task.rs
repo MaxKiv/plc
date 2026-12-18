@@ -6,13 +6,12 @@ use embassy_stm32::{
     peripherals::{DAC1, DAC2},
 };
 use embassy_sync::{blocking_mutex::raw::ThreadModeRawMutex as Cs, watch::Watch};
-use uom::si::f32::Pressure;
 
 use crate::dac::endpoint::{DacEndpoint, DacId, handle_endpoint};
 
-pub static DAC_HEART_PRESSURE_WATCH: Watch<Cs, Pressure, 1> = Watch::new();
-pub static DAC_SYSTEMIC_COMPLIANCE_WATCH: Watch<Cs, Pressure, 1> = Watch::new();
-pub static DAC_PULMONARY_COMPLIANCE_WATCH: Watch<Cs, Pressure, 1> = Watch::new();
+pub static DAC_HEART_PRESSURE_WATCH: Watch<Cs, u16, 1> = Watch::new();
+pub static DAC_SYSTEMIC_COMPLIANCE_WATCH: Watch<Cs, u16, 1> = Watch::new();
+pub static DAC_PULMONARY_COMPLIANCE_WATCH: Watch<Cs, u16, 1> = Watch::new();
 
 #[embassy_executor::task]
 pub async fn write_dac(

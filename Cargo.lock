@@ -707,7 +707,7 @@ dependencies = [
 [[package]]
 name = "love-letter"
 version = "2.1.0"
-source = "git+ssh://git@ssh.bitbucket.org/mechatronica/love_letter.git#d2ce7a05d0a1be130fab9ac391749fcd27f9c5d2"
+source = "git+ssh://git@ssh.bitbucket.org/mechatronica/love_letter.git#d853d4cfbcf50ac6e0d4f3d87f6fa1be861c43f8"
 dependencies = [
  "chrono",
  "defmt 1.0.1",
